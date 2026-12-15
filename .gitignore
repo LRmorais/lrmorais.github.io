@@ -1,25 +1,8 @@
-# dependencies
-/node_modules
-
-# production
-/dist
-/build
-
-# misc
 .DS_Store
-Thumbs.db
-
-# local env files
-.env
-.env.local
-.env.*.local
-
-# editor
-.vscode/
 .idea/
-
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
+.vscode/
+__pycache__/
+# rascunhos descartáveis do brainstorming
+docs/rascunho/
+docs/direcoes/
+tools/demos/
