@@ -70,6 +70,6 @@ html = f'{DEMOS}/og.html'
 open(html, 'w').write(f'''<!doctype html><meta charset="utf-8"><style>{FACE}body{{margin:0;width:1200px;height:630px;overflow:hidden;background:linear-gradient(135deg,#0b3a63,#0F4C81 55%,#2F80ED);color:#fff;font-family:B;display:flex}}
 div{{flex:1;padding:50px 60px}}h1{{font-size:64px;line-height:1.05;margin:0 0 30px}}p{{font-size:34px;margin:0;color:#cfe6fb}}.ap{{position:relative;width:520px;height:370px;align-self:center;margin-right:20px}}.ap img{{position:absolute}}.ap .nb{{left:0;top:0;width:89%}}.ap .cl{{left:62%;top:10.9%;width:37.8%}}
 span{{display:inline-block;background:#fff;border-radius:18px;padding:14px 20px;margin-bottom:36px}}span img{{width:300px;display:block}}</style>
-<div><span><img src="{SITE}/img/logo.webp"></span><h1>Sites para clínicas, escritórios e pousadas</h1><p>Lucas Morais</p></div><div class="ap"><img class="nb" src="{SITE}/img/notebook.webp"><img class="cl" src="{SITE}/img/celular.webp"></div>''')
+<div><span><img src="{SITE}/img/logo.webp"></span><h1>Mostre o valor do seu negócio com um site à altura</h1><p>Lucas Morais</p></div><div class="ap"><img class="nb" src="{SITE}/img/notebook.webp"><img class="cl" src="{SITE}/img/celular.webp"></div>''')
 shot(html, f'{TMP}/og.png', 1200, 630); salvar(Image.open(f'{TMP}/og.png'), 'og.jpg', 85)
 print('imagens geradas em', f'{SITE}/img')

@@ -24,15 +24,17 @@ img{display:block;max-width:100%;height:auto}a{color:inherit}h1,h2,h3{line-heigh
 .topo{display:flex;padding:14px 22px 0}.topo nav{display:none}
 .selo{background:#fff;border-radius:12px;padding:8px 12px}.selo img{width:132px}
 .txt{padding:18px 22px 0}.nome{font-weight:600}
-h1{font-size:clamp(29px,8.3vw,40px);letter-spacing:-.02em;margin:12px 0;text-wrap:balance}.sub{font-size:18px;max-width:30ch}
+h1{font-size:clamp(28px,8vw,40px);letter-spacing:-.02em;margin:12px 0;text-wrap:balance}.sub{font-size:18px;max-width:34ch}
 .foto{padding:18px 14px 6px;text-align:center}.aparelhos{position:relative;max-width:520px;margin:auto;aspect-ratio:900/640}
 .nb{width:89%;height:auto}.cel{position:absolute;left:62%;top:10.9%;width:37.8%}
 .foto figcaption{font-size:13px;opacity:.85;margin-top:4px}
 .hero>.zap{margin:8px 22px 0;background-color:#fff;background-image:none;color:#0F4C81}
 .hero>.zap:after{border-color:#fff}
+.grifo{position:relative;display:inline-block;white-space:nowrap}.grifo:after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height:.16em;border-radius:99px;background:linear-gradient(90deg,var(--claro),#fff);transform-origin:left;animation:desenha .9s cubic-bezier(.2,.8,.2,1) .7s backwards}
 .txt>*{animation:sobe .8s cubic-bezier(.2,.8,.2,1) backwards}.txt h1{animation-delay:.08s}.txt .sub{animation-delay:.18s}
 .nb{animation:entra .8s cubic-bezier(.2,.8,.2,1) backwards}.cel img{animation:entra .9s cubic-bezier(.2,.8,.2,1) .3s backwards,flutua 7s ease-in-out 1.2s infinite alternate}
 .hero>.zap{animation:sobe .8s cubic-bezier(.2,.8,.2,1) .3s backwards}
+@keyframes desenha{from{transform:scaleX(0)}}
 @keyframes sobe{from{opacity:0;transform:translateY(18px)}}
 @keyframes entra{from{opacity:0;transform:translateY(48px) rotate(2deg) scale(.96)}}
 @keyframes flutua{from{transform:translateY(0)}to{transform:translateY(-12px)}}

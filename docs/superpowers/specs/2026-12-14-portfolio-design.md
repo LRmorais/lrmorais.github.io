@@ -14,7 +14,7 @@ O dono de um negócio local, sem conhecimento técnico, abre o link pelo celular
 Escolhido: **HTML e CSS puros**, uma página, JavaScript mínimo (só para mostrar o botão flutuante; o conteúdo existe sem ele). Descartados: Astro (dependências sem ganho para uma página) e React/Vite com pré-renderização (leva o React sem necessidade). O código React atual é removido. GitHub Pages, mesmo endereço; o workflow passa a publicar só a pasta do site.
 
 ## Página, em ordem
-1. **Abertura:** logo, "Lucas Morais", título "Sites para clínicas, escritórios e pousadas", "Seu cliente encontra as informações e chama você no WhatsApp.", notebook e celular com modelos (legenda "Modelos demonstrativos"), botão de WhatsApp. No computador, duas colunas e menu.
+1. **Abertura:** logo, "Lucas Morais", título "Mostre o valor do seu negócio com um site à altura" (com grifo animado em "valor"), "Faço sites para negócios locais que passam confiança e levam o cliente direto ao seu WhatsApp." (mudou em 2026-12-15, pedido do Lucas: mensagem mais impactante, para negócios em geral), notebook e celular com modelos (legenda "Modelos demonstrativos"), botão de WhatsApp. No computador, duas colunas e menu.
 2. **O que o seu negócio ganha:** Google, dúvidas respondidas, WhatsApp, cada um com uma telinha; frase dizendo que este site também é um exemplo.
 3. **Veja como pode ficar:** Rosi Morais (site real, com link) e três modelos rotulados "Modelo demonstrativo".
 4. **Como funciona:** prévia, ajustes, publicação.

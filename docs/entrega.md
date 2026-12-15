@@ -21,7 +21,7 @@ LCP 1,7 s, CLS 0, TBT 0 ms na página inicial. Por HTTP na rede local, "boas pr�
 - [x] Efeitos desligados com `prefers-reduced-motion`; conteúdo visível sem eles
 - [x] Sem cookies e sem popup; política de privacidade
 - [x] Fotos de terceiros CC0, em `docs/creditos.md`
-- [ ] HTTPS e Lighthouse na página publicada
+- [x] HTTPS e Lighthouse na página publicada (2026-12-15): 100/100/100/100, LCP 1,7 s, CLS 0, TBT 0 ms
 - [ ] Search Console: cadastrar e enviar o sitemap
 - [ ] Conferir o preview do link no WhatsApp após publicar (o WhatsApp guarda cache)
 

@@ -35,7 +35,7 @@ class Paginas(unittest.TestCase):
     def test_textos(self):
         h = lê('index.html')
         self.assertEqual(len(re.findall(r'<h1[ >]', h)), 1)
-        self.assertIn('Sites para clínicas, escritórios e pousadas</h1>', h)
+        self.assertIn('Mostre o <span class="grifo">valor</span> do seu negócio com um site à altura</h1>', h)
         self.assertIn('começa em R$ 900', h); self.assertIn('a partir de R$ 80', h)
         self.assertEqual(h.count('<p>Modelo demonstrativo</p>'), 3)
         for n in PAGINAS: self.assertNotIn('morais23ti', lê(n))
