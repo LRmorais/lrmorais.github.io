@@ -69,6 +69,14 @@ class Paginas(unittest.TestCase):
                 if a.get('href', '').startswith('https://wa.me'): self.assertIn(WA, a['href'])
         self.assertTrue(os.path.exists(os.path.join(SITE, 'sitemap.xml')))
 
+class Avaliacoes(unittest.TestCase):
+    def test_link_google(self):
+        h = lê('index.html')
+        self.assertEqual(h.count('https://maps.app.goo.gl/zxfmFvGeKbgjf8XX8'), 3)
+        self.assertIn('Rosi Morais</b>, cliente. Avaliação no Google', h)
+        self.assertIn('Recomendo pelo excelente trabalho, comprometimento e disponibilidade em oferecer soluções.', h)
+        self.assertNotIn('aggregateRating', h)
+
 class Medicao(unittest.TestCase):
     def test_sem_js_e_umami(self):
         h = lê('index.html')
