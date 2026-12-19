@@ -6,3 +6,6 @@ __pycache__/
 docs/rascunho/
 docs/direcoes/
 tools/demos/
+# informação interna (repositório público)
+.agents/
+docs/skills-diagnostico.md
