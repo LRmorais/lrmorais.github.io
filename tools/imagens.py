@@ -46,31 +46,29 @@ ul{{list-style:none;padding:0 20px}}li{{background:{soft};border-radius:20px;pad
     shot(html, f'{TMP}/{nome}.png', 500, 900); salvar(Image.open(f'{TMP}/{nome}.png').convert('RGB'), f'{nome}.webp')
 demo('clinica', '#fff', '#0e3b3a', '#0f766e', '#e8f5f2', 'Clínica Exemplo', 'Fisioterapia no Centro, com hora marcada.', 'Volte a se mexer sem dor', 'Agendar pelo WhatsApp', [('Coluna e postura', 'Avaliação individual'), ('Pós-cirúrgico', 'Acompanhamento')])
 demo('contabil', '#f6f7fb', '#111c3d', '#1f3a8a', '#fff', 'Escritório Exemplo', 'Contabilidade para pequenas empresas.', 'Contas em dia, decisões com calma', 'Entrar em contato', [('Abertura de empresa', 'Do registro à primeira nota'), ('Rotina fiscal', 'Impostos e folha')])
-demo('pousada', '#fffaf3', '#3a2113', '#c2571f', '#fdeedd', 'Pousada Exemplo', 'Quartos simples e café da manhã, perto da praia.', 'Acorde a poucos passos do mar', 'Consultar datas', [('Quartos', 'Casal e família'), ('Como chegar', 'Mapa e estacionamento')])
 
-# notebook e celular, separados (para o efeito de profundidade) com fundo transparente
-CSS_AP = f"""{FACE}*{{margin:0;padding:0;box-sizing:border-box}}html,body{{background:transparent;overflow:hidden;font-family:B,sans-serif}}
-.note{{position:absolute;left:40px;top:0;width:720px;height:470px;background:#111827;border-radius:26px 26px 6px 6px;padding:16px 16px 22px}}.base{{position:absolute;left:0;top:470px;width:800px;height:26px;background:linear-gradient(#e5e9f0,#9aa5b4);border-radius:4px 4px 26px 26px}}
-.tela{{height:100%;background:#fff;border-radius:8px;overflow:hidden;color:#0e3b3a}}nav{{display:flex;justify-content:space-between;padding:20px 30px;font-size:18px;font-weight:800}}nav span{{font-weight:400;font-size:15px;word-spacing:14px}}
-.corpo{{display:flex;gap:26px;padding:8px 30px}}.corpo div{{width:300px;padding-top:30px}}h1{{font-size:44px;line-height:1.05}}p{{font-size:18px;margin:14px 0 22px;opacity:.75}}a{{display:inline-block;background:#0f766e;color:#fff;border-radius:99px;padding:14px 26px;font-weight:800}}.corpo img{{width:330px;height:340px;object-fit:cover;border-radius:22px}}
-.cel{{position:absolute;left:50px;top:30px;width:240px;height:460px;border:10px solid #111827;border-radius:40px;overflow:hidden;background:#fff;box-shadow:0 24px 50px #0008}}.cel img{{width:100%;height:100%;object-fit:cover;object-position:top}}"""
+# notebook (site do Roberto) e celular (site da Rosi), separados para o efeito de profundidade
+CSS_AP = """*{margin:0;padding:0;box-sizing:border-box}html,body{background:transparent;overflow:hidden}
+.note{position:absolute;left:40px;top:0;width:720px;height:470px;background:#111827;border-radius:26px 26px 6px 6px;padding:16px 16px 22px}.base{position:absolute;left:0;top:470px;width:800px;height:26px;background:linear-gradient(#e5e9f0,#9aa5b4);border-radius:4px 4px 26px 26px}
+.note img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:8px}
+.cel{position:absolute;left:50px;top:30px;width:240px;height:460px;border:10px solid #111827;border-radius:40px;overflow:hidden;background:#fff;box-shadow:0 24px 50px #0008}.cel img{width:100%;height:100%;object-fit:cover;object-position:top}"""
 html = f'{DEMOS}/notebook.html'
-open(html, 'w').write(f'<!doctype html><meta charset="utf-8"><style>{CSS_AP}html,body{{width:800px;height:500px}}</style><div class="note"><div class="tela"><nav>Clínica Exemplo<span>Atendimentos Contato</span></nav><div class="corpo"><div><h1>Volte a se mexer sem dor</h1><p>Fisioterapia no Centro, com hora marcada.</p><a>Agendar pelo WhatsApp</a></div><img src="{FONTES}/foto-clinica.jpg"></div></div></div><div class="base"></div>')
+open(html, 'w').write(f'<!doctype html><meta charset="utf-8"><style>{CSS_AP}html,body{{width:800px;height:500px}}</style><div class="note"><img src="{FONTES}/roberto-desktop.jpg"></div><div class="base"></div>')
 shot(html, f'{TMP}/nb.png', 800, 500, True); salvar(Image.open(f'{TMP}/nb.png').convert('RGBA'), 'notebook.webp', 86)
 html = f'{DEMOS}/celular.html'
-open(html, 'w').write(f'<!doctype html><meta charset="utf-8"><style>{CSS_AP}html,body{{width:340px;height:580px}}</style><div class="cel"><img src="{TMP}/pousada.png"></div>')
+open(html, 'w').write(f'<!doctype html><meta charset="utf-8"><style>{CSS_AP}html,body{{width:340px;height:580px}}</style><div class="cel"><img src="{FONTES}/rosi-alta.jpg"></div>')
 shot(html, f'{TMP}/cel.png', 340, 580, True); salvar(Image.open(f'{TMP}/cel.png').convert('RGBA'), 'celular.webp', 86)
 
 # fotos
 salvar(limpo(f'{FONTES}/rosi-captura.jpg'), 'rosi.webp')
 salvar(limpo(f'{FONTES}/roberto-captura.jpg'), 'roberto.webp')
-salvar(limpo(f'{FONTES}/social.jpeg', 640, (0, 250, 756, 1344)), 'social.webp')
+salvar(limpo(f'{FONTES}/social.jpeg', 640, (0, 399, 756, 1344)), 'social.webp')
 
 # imagem do link (WhatsApp, 1200x630)
 html = f'{DEMOS}/og.html'
 open(html, 'w').write(f'''<!doctype html><meta charset="utf-8"><style>{FACE}body{{margin:0;width:1200px;height:630px;overflow:hidden;background:linear-gradient(135deg,#0b3a63,#0F4C81 55%,#2F80ED);color:#fff;font-family:B;display:flex}}
-div{{flex:1;padding:50px 60px}}h1{{font-size:64px;line-height:1.05;margin:0 0 30px}}p{{font-size:34px;margin:0;color:#cfe6fb}}.ap{{position:relative;width:520px;height:370px;align-self:center;margin-right:20px}}.ap img{{position:absolute}}.ap .nb{{left:0;top:0;width:89%}}.ap .cl{{left:62%;top:10.9%;width:37.8%}}
+div{{flex:1;padding:50px 60px}}h1{{font-size:58px;line-height:1.05;margin:0 0 30px}}p{{font-size:34px;margin:0;color:#cfe6fb}}.ap{{position:relative;width:520px;height:370px;align-self:center;margin-right:20px}}.ap img{{position:absolute}}.ap .nb{{left:0;top:0;width:89%}}.ap .cl{{left:62%;top:10.9%;width:37.8%}}
 span{{display:inline-block;background:#fff;border-radius:18px;padding:14px 20px;margin-bottom:36px}}span img{{width:300px;display:block}}</style>
-<div><span><img src="{SITE}/img/logo.webp"></span><h1>Mostre o valor do seu negócio com um site à altura</h1><p>Lucas Morais</p></div><div class="ap"><img class="nb" src="{SITE}/img/notebook.webp"><img class="cl" src="{SITE}/img/celular.webp"></div>''')
+<div><span><img src="{SITE}/img/logo.webp"></span><h1>Veja como ficaria o site do seu negócio antes de pagar</h1><p>Lucas Morais, desenvolvedor de sites em Florianópolis</p></div><div class="ap"><img class="nb" src="{SITE}/img/notebook.webp"><img class="cl" src="{SITE}/img/celular.webp"></div>''')
 shot(html, f'{TMP}/og.png', 1200, 630); salvar(Image.open(f'{TMP}/og.png'), 'og.jpg', 85)
 print('imagens geradas em', f'{SITE}/img')
