@@ -6,7 +6,7 @@ SITE = os.path.join(os.path.dirname(__file__), '..', 'site')
 def lê(n): return open(os.path.join(SITE, n), encoding='utf-8').read()
 
 IMAGENS = ['logo.webp','logo-escuro.webp','icone-32.png','icone-180.png','notebook.webp','celular.webp','rosi.webp','roberto.webp',
-           'clinica.webp','contabil.webp','pousada.webp','social.webp','og.jpg']
+           'clinica.webp','contabil.webp','social.webp','og.jpg']
 
 class Imagens(unittest.TestCase):
     def test_imagens(self):
@@ -37,7 +37,7 @@ class Paginas(unittest.TestCase):
         self.assertEqual(len(re.findall(r'<h1[ >]', h)), 1)
         self.assertIn('Mostre o <span class="grifo">valor</span> do seu negócio com um site à altura</h1>', h)
         self.assertIn('começa em R$ 900', h); self.assertIn('a partir de R$ 80', h)
-        self.assertEqual(h.count('<p>Modelo demonstrativo</p>'), 3)
+        self.assertEqual(h.count('<p>Modelo demonstrativo</p>'), 2)
         for n in PAGINAS: self.assertNotIn('morais23ti', lê(n))
         self.assertIn('lucasmorais18ti@gmail.com', h)
         for proibido in ('grátis', 'garantimos', 'mais clientes', 'primeiro lugar'): self.assertNotIn(proibido, h.lower())
