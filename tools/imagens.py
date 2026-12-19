@@ -63,6 +63,7 @@ shot(html, f'{TMP}/cel.png', 340, 580, True); salvar(Image.open(f'{TMP}/cel.png'
 
 # fotos
 salvar(limpo(f'{FONTES}/rosi-captura.jpg'), 'rosi.webp')
+salvar(limpo(f'{FONTES}/roberto-captura.jpg'), 'roberto.webp')
 salvar(limpo(f'{FONTES}/social.jpeg', 640, (0, 250, 756, 1344)), 'social.webp')
 
 # imagem do link (WhatsApp, 1200x630)

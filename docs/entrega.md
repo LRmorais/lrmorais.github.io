@@ -28,5 +28,6 @@ LCP 1,7 s, CLS 0, TBT 0 ms na página inicial. Por HTTP na rede local, "boas pr�
 ## Pendências
 - Publicar (precisa da aprovação do Lucas): `git push` na `main`.
 - Foto original em alta resolução do Lucas, se quiser usá-la na abertura.
-- Sites do Roberto e da fisioterapia: entram quando estiverem no ar e autorizados.
+- Site do Roberto (robertomorais.adv.br) e depoimento dele adicionados em 2026-12-19; assinatura "Roberto Ribeiro", avaliação publicada no Google e autorização de portfólio dadas por ele.
+- Site da fisioterapia: entra quando estiver no ar e autorizado.
 - Texto da política de privacidade: conferir se os compromissos são os que o Lucas cumpre.

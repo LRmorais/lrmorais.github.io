@@ -5,7 +5,7 @@ from PIL import Image
 SITE = os.path.join(os.path.dirname(__file__), '..', 'site')
 def lê(n): return open(os.path.join(SITE, n), encoding='utf-8').read()
 
-IMAGENS = ['logo.webp','logo-escuro.webp','icone-32.png','icone-180.png','notebook.webp','celular.webp','rosi.webp',
+IMAGENS = ['logo.webp','logo-escuro.webp','icone-32.png','icone-180.png','notebook.webp','celular.webp','rosi.webp','roberto.webp',
            'clinica.webp','contabil.webp','pousada.webp','social.webp','og.jpg']
 
 class Imagens(unittest.TestCase):
@@ -72,10 +72,13 @@ class Paginas(unittest.TestCase):
 class Avaliacoes(unittest.TestCase):
     def test_link_google(self):
         h = lê('index.html')
-        self.assertEqual(h.count('https://maps.app.goo.gl/zxfmFvGeKbgjf8XX8'), 3)
+        self.assertEqual(h.count('https://maps.app.goo.gl/zxfmFvGeKbgjf8XX8'), 4)
         self.assertIn('Rosi Morais</b>, cliente. Avaliação no Google', h)
         self.assertIn('Recomendo pelo excelente trabalho, comprometimento e disponibilidade em oferecer soluções.', h)
         self.assertNotIn('aggregateRating', h)
+        self.assertIn('Roberto Ribeiro</b>, advogado e cliente. Avaliação no Google', h)
+        self.assertIn('Recomendo de olhos fechados', h)
+        self.assertIn('https://robertomorais.adv.br/', h)
 
 class Medicao(unittest.TestCase):
     def test_sem_js_e_umami(self):
