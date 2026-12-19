@@ -35,8 +35,9 @@ class Paginas(unittest.TestCase):
     def test_textos(self):
         h = lê('index.html')
         self.assertEqual(len(re.findall(r'<h1[ >]', h)), 1)
-        self.assertIn('Mostre o <span class="grifo">valor</span> do seu negócio com um site à altura</h1>', h)
-        self.assertIn('começa em R$ 900', h); self.assertIn('a partir de R$ 80', h)
+        self.assertIn('Veja como ficaria o site do seu negócio <span class="grifo">antes de pagar</span></h1>', h)
+        for preco in ('R$ 999,90', 'R$ 150', 'R$ 59,90', 'R$ 199,90'): self.assertIn(preco, h)
+        for velho in ('R$ 900', 'R$ 80'): self.assertNotIn(velho, h)
         self.assertEqual(h.count('<p>Modelo demonstrativo</p>'), 2)
         for n in PAGINAS: self.assertNotIn('morais23ti', lê(n))
         self.assertIn('lucasmorais18ti@gmail.com', h)
@@ -50,7 +51,9 @@ class Paginas(unittest.TestCase):
         self.assertIn('rel="canonical" href="https://lrmorais.github.io/"', h)
         self.assertRegex(h, r'property="og:image" content="https://lrmorais\.github\.io/img/og\.jpg"')
         ld = json.loads(re.search(r'application/ld\+json">(.*?)</script>', h, re.S).group(1))
-        self.assertEqual(ld['@type'], 'LocalBusiness')
+        emp = next(x for x in ld['@graph'] if x['@type'] == 'LocalBusiness')
+        self.assertEqual(emp['name'], 'Morais Soluções Digitais')
+        self.assertNotIn('review', emp)
         self.assertNotIn('noindex', h); self.assertNotIn('noindex', lê('privacidade.html'))
         self.assertIn('noindex', lê('404.html'))
         self.assertIn('Sitemap: https://lrmorais.github.io/sitemap.xml', lê('robots.txt'))
@@ -72,7 +75,7 @@ class Paginas(unittest.TestCase):
 class Avaliacoes(unittest.TestCase):
     def test_link_google(self):
         h = lê('index.html')
-        self.assertEqual(h.count('https://maps.app.goo.gl/zxfmFvGeKbgjf8XX8'), 4)
+        self.assertEqual(h.count('https://maps.app.goo.gl/zxfmFvGeKbgjf8XX8'), 4)  # sameAs, 2 depoimentos e rodapé
         self.assertIn('Rosi Morais</b>, cliente. Avaliação no Google', h)
         self.assertIn('Recomendo pelo excelente trabalho, comprometimento e disponibilidade em oferecer soluções.', h)
         self.assertNotIn('aggregateRating', h)
@@ -86,6 +89,7 @@ class Medicao(unittest.TestCase):
         zaps = [a for t, a in tags('index.html') if 'zap' in a.get('class', '').split()]
         self.assertGreaterEqual(len(zaps), 4)
         for a in zaps:
+            self.assertIn('pr%C3%A9via', a['href'])
             self.assertIn(WA, a['href']); self.assertEqual(a.get('data-umami-event'), 'whatsapp'); self.assertIn('data-umami-event-onde', a)
         self.assertIn('fixo fora', h)
         m = re.search(r'<script defer src="https://cloud.umami.is/script.js" data-website-id="([0-9a-f-]{36})"></script>', h)
