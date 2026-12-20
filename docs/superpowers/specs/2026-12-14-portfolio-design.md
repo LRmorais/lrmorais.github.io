@@ -71,4 +71,4 @@ O site mantém "prévia sem custo", mesmo sendo aberto por advogados. O Lucas de
 - Título: "Veja como ficaria o site do seu negócio antes de pagar"; botão "Pedir minha prévia no WhatsApp".
 - Abertura com os sites reais (Roberto Ribeiro e Rosi Morais) no lugar dos modelos.
 - Ordem: abertura, exemplos, avaliações, como funciona, preço, ganhos, sobre, perguntas, chamada final.
-- Preço (substitui o anterior): R$ 999,90; domínio e hospedagem R$ 150/ano; 3 meses de ajustes sem custo; depois R$ 59,90/mês ou R$ 199,90 por pedido avulso.
+- Preço (substitui o anterior): R$ 999,90; domínio e hospedagem R$ 150/ano; 3 meses de ajustes sem custo; depois R$ 59,90/mês ou R$ 199,90 por pedido avulso. O plano mensal é opcional: sem ele o site continua no ar.
