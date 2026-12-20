@@ -37,6 +37,8 @@ class Paginas(unittest.TestCase):
         self.assertEqual(len(re.findall(r'<h1[ >]', h)), 1)
         self.assertIn('Veja como ficaria o site do seu negócio <span class="grifo">antes de pagar</span></h1>', h)
         h = h.replace('&nbsp;', ' ')
+        self.assertIn('No primeiro ano, o total é R$ 1.149,90', h)
+        self.assertIn('O primeiro ano é cobrado junto com o site.', h)
         self.assertIn('Você só manda o nome do seu negócio. Respondo em até 24h.', h)
         self.assertEqual(h.count('seu site continua no ar'), 2)
         for preco in ('R$ 999,90', 'R$ 150', 'R$ 59,90', 'R$ 199,90'): self.assertIn(preco, h)
